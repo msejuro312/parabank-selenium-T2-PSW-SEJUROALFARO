@@ -4,6 +4,7 @@ import io.cucumber.java.DataTableType;
 import io.cucumber.java.ParameterType;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.actors.OnStage;
+import pe.edu.cibertec.parabank.models.Beneficiario;
 import pe.edu.cibertec.parabank.models.Cliente;
 
 import java.util.Map;
@@ -33,4 +34,19 @@ public class ParameterDefinitions {
                 fila.get("confirmacion")
         );
     }
+
+    @DataTableType
+    public Beneficiario beneficiario(Map<String, String> fila) {
+        return new Beneficiario(
+                fila.get("nombre"),
+                fila.get("direccion"),
+                fila.get("ciudad"),
+                fila.get("estado"),
+                fila.get("codigoPostal"),
+                fila.get("telefono"),
+                fila.get("cuenta")
+        );
+    }
+
+
 }
