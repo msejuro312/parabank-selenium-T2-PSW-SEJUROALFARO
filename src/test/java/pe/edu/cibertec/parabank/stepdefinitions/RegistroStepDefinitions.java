@@ -10,6 +10,8 @@ import pe.edu.cibertec.parabank.tasks.IrAlRegistro;
 import pe.edu.cibertec.parabank.tasks.Registrarse;
 import pe.edu.cibertec.parabank.utils.ClavesMemoria;
 import pe.edu.cibertec.parabank.utils.DatosDePrueba;
+import pe.edu.cibertec.parabank.questions.ElNumeroDeCuentaPrincipal;
+import pe.edu.cibertec.parabank.tasks.AbrirResumenDeCuentas;
 
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 
@@ -32,6 +34,29 @@ public class RegistroStepDefinitions {
                 AbrirParaBank.enLaPaginaPrincipal(),
                 IrAlRegistro.desdeLaPaginaPrincipal()
         );
+    }
+
+    @Given("que {actor} es un cliente registrado en ParaBank")
+    public void esClienteRegistrado(Actor actor) {
+        Cliente cliente = DatosDePrueba.clienteValido();
+
+        System.out.println("Cliente registrado para el escenario: " + cliente.usuario());
+
+        actor.wasAbleTo(
+                AbrirParaBank.enLaPaginaPrincipal(),
+                IrAlRegistro.desdeLaPaginaPrincipal(),
+                Registrarse.conLosDatos(cliente),
+                AbrirResumenDeCuentas.actual()
+        );
+
+        actor.remember(ClavesMemoria.USUARIO, cliente.usuario());
+        actor.remember(ClavesMemoria.CLIENTE, cliente);
+
+        String cuentaPrincipal = actor.asksFor(
+                ElNumeroDeCuentaPrincipal.actual()
+        );
+
+        actor.remember(ClavesMemoria.CUENTA_PRINCIPAL, cuentaPrincipal);
     }
 
     @When("completa el formulario de registro")
