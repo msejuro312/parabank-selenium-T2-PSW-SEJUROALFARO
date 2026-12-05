@@ -1,8 +1,12 @@
 package pe.edu.cibertec.parabank.stepdefinitions;
 
+import io.cucumber.java.DataTableType;
 import io.cucumber.java.ParameterType;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.actors.OnStage;
+import pe.edu.cibertec.parabank.models.Cliente;
+
+import java.util.Map;
 
 public class ParameterDefinitions {
 
@@ -11,5 +15,22 @@ public class ParameterDefinitions {
         return OnStage.theActorCalled(nombre);
     }
 
-    // TODO Pregunta 1: agrega un @DataTableType que convierta la tabla del formulario en un Cliente.
+
+
+    @DataTableType
+    public Cliente cliente(Map<String, String> fila) {
+        return new Cliente(
+                fila.get("nombre"),
+                fila.get("apellido"),
+                fila.get("direccion"),
+                fila.get("ciudad"),
+                fila.get("estado"),
+                fila.get("codigoPostal"),
+                fila.get("telefono"),
+                fila.get("ssn"),
+                fila.get("usuario"),
+                fila.get("clave"),
+                fila.get("confirmacion")
+        );
+    }
 }

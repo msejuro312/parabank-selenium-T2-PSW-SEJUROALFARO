@@ -13,6 +13,9 @@ public class PaginaPrincipal {
     public static final Target TITULO = Target.the("título de la página")
             .locatedBy("//div[@id='rightPanel']//h1[@class='title']");
 
+    public static final Target CONTENIDO = Target.the("contenido del panel derecho")
+            .locatedBy("//div[@id='rightPanel']");
+
     private PaginaPrincipal() {
     }
 }

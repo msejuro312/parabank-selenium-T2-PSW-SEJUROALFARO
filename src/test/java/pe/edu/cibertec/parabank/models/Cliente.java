@@ -19,4 +19,9 @@ public record Cliente(String nombre, String apellido, String direccion, String c
         clave = requireNonNullElse(clave, "");
         confirmacion = requireNonNullElse(confirmacion, "");
     }
+
+    public Cliente conUsuario(String nuevoUsuario) {
+        return new Cliente(nombre, apellido, direccion, ciudad, estado,
+                codigoPostal, telefono, ssn, nuevoUsuario, clave, confirmacion);
+    }
 }
